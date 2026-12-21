@@ -1,0 +1,17 @@
+# Lean and Lake build outputs
+.lake/
+*.olean
+*.ilean
+*.olean.*
+
+# Local Python runs
+__pycache__/
+*.py[cod]
+
+# LaTeX build outputs
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.fls
+*.fdb_latexmk
