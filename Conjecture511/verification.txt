@@ -1,0 +1,29 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Conjecture511.lean
+'Raj.conjecture511' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for Raj.conjecture511
+Kernel replay passed for Raj.degree_bound
+Replayed 534 declarations from Conjecture511.olean. Skipped 135 compiler helpers.
+Checking Permutations511.lean
+'Raj.Ordinary.count_eq_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for Raj.Ordinary.count_eq_V
+Replayed 46 declarations from Permutations511.olean. Skipped 41 compiler helpers.
+Checking PowerSeries511.lean
+'Raj.conjecture511_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Raj.conjecture511_with_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Raj.conjecture511_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Raj.conjecture511_powerSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Raj.conjecture511_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for Raj.conjecture511_ordinary
+Kernel replay passed for Raj.conjecture511_bounded
+Kernel replay passed for Raj.conjecture511_powerSeries
+Kernel replay passed for Raj.conjecture511_quotient
+Kernel replay passed for Raj.conjecture511_with_empty
+Replayed 14 declarations from PowerSeries511.olean. Skipped 2 compiler helpers.
+Raj.conjecture511_ordinary (i j : ℕ) :
+  ∃ h,
+    h.natDegree ≤ 3 * i + 2 * j + 2 ∧
+      (2 * PowerSeries.X - 1) ^ (i + 1) * (PowerSeries.X - 1) ^ j * PowerSeries.mk (Ordinary.count i j) = ↑h
+Raj.conjecture511_quotient (i j : ℕ) :
+  ∃ h d, ↑d = (2 * PowerSeries.X - 1) ^ (i + 1) * (PowerSeries.X - 1) ^ j ∧ generating i j = ↑h * ↑d⁻¹
+Verification passed.

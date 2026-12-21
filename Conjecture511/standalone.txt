@@ -1,0 +1,7 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Checking Conjecture511.lean
+'Raj.conjecture511' depends on axioms: [propext, Classical.choice, Quot.sound]
+Kernel replay passed for Raj.conjecture511
+Kernel replay passed for Raj.degree_bound
+Replayed 534 declarations from Conjecture511.olean. Skipped 135 compiler helpers.
+Verification passed.

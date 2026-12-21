@@ -1,0 +1,333 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=24pt,headsep=16pt,footskip=27pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,booktabs,xcolor}
+\usepackage{mathpazo}
+\usepackage[scaled=.91]{helvet}
+\usepackage{microtype,fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{182B3B}
+\definecolor{teal}{HTML}{006B66}
+\definecolor{slate}{HTML}{465E71}
+\definecolor{pale}{HTML}{ECF6F4}
+\definecolor{rulegray}{HTML}{BBCECF}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,
+ pdftitle={The exact denominator for two Rajchgot statistics},
+ pdfsubject={A proof of Conjecture 5.11 of Dugan, Park and Selover},
+ pdfauthor={ChatGPT, OpenAI}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6.5pt plus .6pt minus .4pt}
+\linespread{1.06}
+\setlength{\emergencystretch}{1.2em}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\sffamily\bfseries\footnotesize\color{teal}ENUMERATIVE COMBINATORICS}
+\rhead{\sffamily\footnotesize\color{slate}21 DECEMBER 2026}
+\lfoot{\sffamily\footnotesize\color{slate}Proof draft \enspace/\enspace Conjecture 5.11 of Dugan, Park and Selover}
+\rfoot{\sffamily\bfseries\small\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height .55pt\hfill}}
+\newcommand{\hd}[2]{\par\addvspace{7pt}{\sffamily\bfseries\fontsize{16.6}{20}\selectfont\color{teal}#1\hspace{9pt}\color{ink}#2\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\lab}[1]{{\sffamily\bfseries\footnotesize\color{teal}#1}}
+\newcommand{\maj}{\operatorname{maj}}
+\newcommand{\inv}{\operatorname{inv}}
+\newcommand{\raj}{\operatorname{raj}}
+\newcommand{\ms}{\mathsf{D}}
+\newcommand{\Ms}{\mathsf{U}}
+\newcommand{\Ls}{\mathsf{L}}
+\newcommand{\Hs}{\mathsf{H}}
+\newcommand{\Den}{(1-2x)^{i+1}(1-x)^j}
+\newcommand{\finish}{\hfill\(\square\)}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\abovedisplayshortskip}{2pt}\setlength{\belowdisplayshortskip}{4pt}
+\pdfbookmark[1]{The theorem and an increasing sequence of ascent tops}{intro}
+{\sffamily\bfseries\fontsize{24}{28}\selectfont The exact denominator for\\[1pt] two Rajchgot statistics\par}
+{\large\color{slate}A proof of Conjecture 5.11 of Dugan, Park and Selover\par}
+\vspace{2pt}
+\vspace{2pt}For a permutation \(w=w_1\cdots w_n\), write \(\ell_s\) for the length of a longest strictly
+increasing subsequence that starts at position \(s\) and includes \(w_s\). Its Rajchgot
+index is
+\[\raj(w)=\sum_{s=1}^n(n-s+1-\ell_s).\]
+Let \(\inv(w)\) count pairs \(s<t\)
+with \(w_s>w_t\), and let \(\maj(w)\) be the sum of indices \(t\) with \(w_t>w_{t+1}\).
+We study the simultaneous values of
+\[
+ I(w)=\raj(w)-\inv(w), \qquad J(w)=\raj(w)-\maj(w).
+\]
+Write \(v_{i,j}(n)\) for the number of permutations of \(1,\ldots,n\) having \(I=i\) and
+\(J=j\). We use the nonempty convention from the introduction of [1].
+
+\noindent\begingroup\setlength{\fboxsep}{10pt}%
+\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}
+\lead{Theorem.} For all integers \(i,j\ge0\), the ordinary generating function is
+\[
+ V_{i,j}(x)=\sum_{n\ge1}v_{i,j}(n)x^n
+  =\frac{P_{i,j}(x)}{\Den},
+ \qquad P_{i,j}\in\mathbb Z[x].
+\]
+The fraction is in lowest terms, and \(\deg P_{i,j}\le 3i+2j+2\).
+\end{minipage}}\endgroup
+
+The signs of the linear factors in [1, Eq.~(25)] can be absorbed in the numerator.
+Including the empty permutation adds \(1\) only to \(V_{0,0}\) and leaves the denominator
+unchanged.
+
+\hd{1}{Why the later ascent tops increase}
+An \emph{ascent top} is a letter \(w_{t+1}\) with \(w_t<w_{t+1}\). At position \(s\), let
+\(g_s\) count later letters larger than \(w_s\), and let \(a_s\) count ascents with
+\(t\ge s\). Then
+\[
+ I=\sum_s \bigl(g_s-(\ell_s-1)\bigr),\qquad
+ J=\sum_s \bigl(a_s-(\ell_s-1)\bigr). \tag{1}
+\]
+Indeed, \(n-s-g_s\) counts inversions starting at \(s\). Also \(n-s-a_s\) counts
+descents from \(s\) onward, so summing it counts each descent at \(t\) exactly \(t\)
+times. Both summands in (1) are nonnegative. Every rise in a subsequence uses a
+larger letter and needs an adjacent ascent in the intervening interval. These
+intervals are disjoint in their steps.
+
+\lead{The key observation.} Set \(N=i+j+1\). If \(n\ge N\), at least one of the first \(N\) positions has both
+summands zero. Otherwise their sum would be at least \(N>i+j\). At such a position \(s\), all \(g_s\) larger letters must occur in increasing
+order, since a single increasing subsequence uses all of them. Each is an ascent
+top, as its immediate predecessor is smaller. There are exactly \(a_s=g_s\) such tops.
+Thus \textbf{all ascent tops in positions beyond \(N\) increase from left to right}.
+We need only the existence of \(s\), so no choice of \(s\) enters the count.
+
+\newpage
+\pdfbookmark[1]{A unique description by insertions}{history}
+\hd{2}{A unique description by insertions}
+Starting with the letter \(1\), append a letter of rank \(k\) to a permutation of length \(m\),
+where \(1\le k\le m+1\). First raise each old value at least \(k\) by one. The order of
+the old entries is unchanged. Deleting the last letter and ranking the rest from
+smallest to largest reverses the operation, so every permutation has a unique
+insertion history.
+
+\lead{The increments.} Call a step lower if \(k\le w_m\), upper otherwise, comparing
+with the old last letter before relabeling. Put \(d=m+1-k\). Let \(e\) count old
+positions with \(w_s<k\) at which the longest increasing subsequence starting
+there does not lengthen. The increments are those of [1, Lemma 5.3].
+
+\begin{center}
+\renewcommand{\arraystretch}{1.17}
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}llcc@{}}
+\toprule
+\lab{STEP}&\lab{APPENDED RANK}&\lab{CHANGE IN \(I\)}&\lab{CHANGE IN \(J\)}\\
+\midrule
+New minimum \(\ms\)&\(1\)&\(0\)&\(0\)\\
+New maximum \(\Ms\)&\(m+1\)&\(0\)&\(0\)\\
+Other lower \(\Ls_r\)&\(r+1,\quad r\ge1\)&\(r\)&\(0\)\\
+Other upper \(\Hs_d\)&\(m+1-d,\quad d\ge1\)&\(e\)&\(d+e\)\\
+\bottomrule
+\end{tabular*}
+\end{center}
+Each old starting length increases by zero or one. The \(d\) old letters above the
+new letter cannot extend, so \(\Delta\raj=d+e\), while \(\Delta\inv=d\). An upper
+step leaves \(\maj\) unchanged. On a lower step no old starting length increases.
+Otherwise, the extending subsequence could use the old last letter in place of
+the new one, since its penultimate letter is strictly smaller than both. Thus
+\(\Delta\raj=\Delta\maj=m\) on a lower step, proving the table.
+
+\lead{The order of the steps.} Fix the first \(N\) letters up to relative order. By (1), the
+subsequent upper steps have increasing values. Their numbers \(d\) of larger
+predecessors weakly decrease, since all intervening letters descend from the
+previous top. Consequently, every \(\Hs_d\) precedes every \(\Ms\) after the cut.
+There are at most \(j\) steps \(\Hs_d\) and at most \(i\) steps \(\Ls_r\). Moreover, after
+the cut an upper step has rank at least \(N+1-j=i+2\), and a lower step has
+rank at most \(i+1\).
+
+Write the continuation uniquely as
+\[
+ \underbrace{B_1\,\ms^{b_1}\Hs_{d_1}\ \cdots\
+ B_q\,\ms^{b_q}\Hs_{d_q}}_{\text{through the last }\Hs}
+ \quad
+ \underbrace{F_0\,\Ls_{r_1}F_1\cdots\Ls_{r_p}F_p}_{\text{remaining steps}}. \tag{2}
+\]
+Here each \(B_t\) is a possibly empty string of \(\Ls\) steps. Once a minimum is appended, only another minimum can follow as a lower step. This forces the indicated order in each block.
+The \(F_u\) are words over \(\{\ms,\Ms\}\), possibly empty. If \(q=0\), only the second
+part is present. We fix the prefix, the lists of all positive indices \(d,r\) and the
+placement of the \(\Ls\) steps into blocks and the tail. Only finitely many such
+choices exist. The variables left to count are the \(b_t\) and the \(F_u\).
+
+\newpage
+\pdfbookmark[1]{Why the variable runs separate}{separation}
+\hd{3}{Why the variable runs separate}
+We show that the fixed data in (2) determine every increment \(e\).
+
+\lead{Allowed ranks.} Within each \(B_t\) the ranks weakly decrease, starting at most at the previous last rank. This last rank is fixed before \(B_1\) and sufficiently large after each \(\Hs\). The first \(\Hs\) requires
+\(b_1\ge1\) if it cannot immediately follow the prefix and \(B_1\). One minimum
+then suffices. For each later \(\Hs\), the condition \(d_t\le d_{t-1}\) puts the new
+letter above the preceding top, which has retained exactly \(d_{t-1}\) larger
+predecessors through the intervening descents. Thus every later \(b_t\) is unrestricted.
+
+\lead{The subsequence argument.} Suppose \(q>0\). Let \(A\) consist of the first
+\(N\) letters and \(B_1\). Up to the last \(\Hs\), the letters after \(A\) are initial minima followed by decreasing runs
+headed by the increasing tops \(y_1,\ldots,y_q\) inserted by the \(\Hs\) steps.
+Every \(y_t\) exceeds every earlier letter outside \(A\). Thus its \(d_t\) larger
+predecessors lie in \(A\), fixing the relative order of \(A,y_1,\ldots,y_q\).
+
+For any start in \(A\), an increasing subsequence cannot use an initial minimum.
+It can use at most one letter from each subsequent decreasing run. Replace each
+such letter by its run head. The first replacement is at least as large as the
+letter it replaces, and all the chosen heads increase. Their positions remain
+in order. Hence, both just before and just after any \(\Hs\), the longest starting
+lengths in \(A\) are unchanged if we keep only \(A\) and the heads present so far.
+Every start outside \(A\) extends at the next head, which exceeds every letter available from that start. Hence only positions in \(A\) can contribute to \(e\), and their contributions are fixed.
+
+\begingroup
+\setlength{\fboxsep}{6pt}
+\noindent\colorbox{pale}{\begin{minipage}{\dimexpr\linewidth-2\fboxsep}
+\small\lead{Example.} For \(i=1,\ j=2\), the prefix \(4321\) followed by
+\(\Hs_1\,\Ls_1\,\ms\,\Hs_1\) gives
+\[
+ \underbrace{8\,5\,4\,\mathbf{2}}_{A}\ \big|\
+ \underbrace{\mathbf{6}\,3\,1}_{\text{first run}}\ \big|\ \mathbf{7}.
+ \qquad
+ (2,3,7)\ \longmapsto\ (2,6,7).
+\]
+Replacing \(3\) by its run head \(6\) preserves the length and the starting position.
+\end{minipage}}
+\endgroup
+
+\lead{Counting.} Write \(b_t\ge\epsilon_t\) for the lower bounds above, with
+\(\epsilon_t=0\) except possibly \(\epsilon_1=1\). Each run gives
+\(x^{\epsilon_t}/(1-x)\). In the tail, a nonempty free word immediately before an
+\(\Ls_r\) must end in \(\Ms\), and that is sufficient. Its series is \(x/(1-2x)\).
+If the empty word is legal too, the series becomes \((1-x)/(1-2x)\). This
+depends only on the preceding fixed rank or on the fact that the previous step
+was an \(\Hs\). The final \(F_p\) is arbitrary, contributing \(1/(1-2x)\).
+
+Let \(h\) count all \(\Ls\) steps, including the \(p\) tail steps, and put
+\(\epsilon=\sum_t\epsilon_t\le1\). For fixed data giving totals \(i,j\), the series is
+\[
+ \frac{x^{N+h+q+\epsilon}\prod_{u=1}^{p} C_u(x)}
+ {(1-x)^q(1-2x)^{p+1}},\qquad C_u(x)\in\{x,1-x\}. \tag{3}
+\]
+Since \(p\le h\le i\) and \(q\le j\), summing (3) and adding the polynomial for
+\(n<N\) proves the conjecture. After clearing the common denominator, each
+term has degree at most \(N+h+\epsilon+i+j\le3i+2j+2\). Shorter lengths obey the same bound. The numerator is integral. \finish
+
+\newpage
+\pdfbookmark[1]{Both pole orders are exact}{poles}
+\hd{4}{Both pole orders are exact}
+The finite sum also determines the highest-order terms at the two possible
+poles. For brevity put
+\[
+ c_{i,j}=\lim_{x\to1/2}(1-2x)^{i+1}V_{i,j}(x).
+\]
+
+\lead{At \(x=1/2\).} Only terms with \(p=i\) in (3) survive in this limit.
+Every tail step of positive cost must then be \(\Ls_1\), and the part through
+the last \(\Hs\) must have used no \(I\) at all. The surviving initial parts are
+therefore exactly those for \(V_{0,j}\), using the same cut at \(N\) for both
+series. Indeed the proof works for any larger cut as well. If there is no
+\(\Hs\), the initial part consists solely of the prefix.
+
+Each of the \(i\) added \(\Ls_1\) steps and its preceding free word contributes
+\(x C_u(x)/(1-2x)\). Regardless of whether the word can be empty, the numerator
+at \(1/2\) equals \(1/4\). Hence
+\[
+ \boxed{\displaystyle c_{i,j}=4^{-i}c_{0,j}>0.} \tag{4}
+\]
+To see positivity, start with the decreasing permutation of length \(j+1\)
+and append rank \(2\). Only the old minimum lies below this new letter and
+it extends. This gives \(I=0,\ J=j\), including when \(j=0\). Arbitrary new
+minima and maxima can follow, giving at least \(2^{n-j-2}\) permutations of
+each length \(n\ge j+2\). This proves \(c_{0,j}>0\).
+
+\lead{At \(x=1\).} Suppose \(j>0\). Multiply (3) by \((1-x)^j\) and set \(x=1\).
+Only \(q=j\) can contribute. If \(p>0\), the first tail \(\Ls\) step can immediately
+follow the last \(\Hs\), since that upper rank is at least \(i+2\). Hence
+\(C_1(x)=1-x\), and the contribution vanishes. Every remaining term has
+\(p=0\) and contributes exactly \(-1\). It suffices to find one such term.
+
+For \(i=0\), take a decreasing prefix of length \(N\). For \(i>0\), begin with
+\[
+ 1,\ i+2,\ i+1,\ \ldots,\ 2
+\]
+and append \(j-1\) minima to reach length \(N\). In the second case the displayed
+word comes from \(1\), a new maximum and \(i\) steps \(\Ls_1\). In both cases the
+prefix totals are \((i,0)\).
+
+Now append
+\(j\) consecutive \(\Hs_1\) steps. Each new letter lies just below the maximum.
+At the first such step, every old letter except the maximum can extend a
+longest subsequence. For \(i>0\), the sole letter before the maximum can use
+the original \(2\) as the endpoint of a longest subsequence of length two. All letters following the maximum can extend directly. At each subsequent
+step these extensions can themselves be extended. Thus \(e=0\) throughout.
+This supplies a term with \(q=j\) and \(p=0\), proving that neither pole order drops. \finish
+
+\lead{Asymptotic consequence.} The leading partial fraction \(c_{i,j}(1-2x)^{-i-1}\) has coefficient \(c_{i,j}2^n\binom{n+i}{i}\) at \(x^n\).
+All lower pole orders at \(1/2\) give smaller powers of \(n\), and the pole at \(1\)
+gives at most polynomial growth. Thus
+\[
+ v_{i,j}(n)\sim\frac{c_{0,j}}{4^i\, i!}\,2^n n^i
+ \qquad(n\to\infty,\ i,j\ \text{fixed}).
+\]
+
+\newpage
+\pdfbookmark[1]{Example and independent calculation}{example}
+\hd{5}{An example and an independent calculation}
+For \(i=j=2\), the result gives the following series, computed by the finite
+sum and independently by the recurrence below.
+\[
+ \boxed{\displaystyle
+ V_{2,2}(x)=\frac{x^5(4+x-45x^2+66x^3-20x^4)}{(1-2x)^3(1-x)^2}.}
+\]
+The four permutations at length five with these statistics are
+\(15423,\ 31524,\ 35142,\ 51243\). The starting lengths for
+\(15423\) are \(3,1,1,2,1\), giving \(\raj=7\) and \(\inv=\maj=5\).
+
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular*}{.99\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+\(n\)&5&6&7&8&9&10&11&12\\
+\midrule
+\(v_{2,2}(n)\)&4&33&119&345&907&2,261&5,455&12,873\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+\lead{Computing by prepending letters.} We can check the answer using the
+opposite insertion direction. For a nonempty word of length \(n\), store its
+ascent count \(a\), the number \(f\) of letters larger than its first letter, its
+values of \(I,J\), and an array \(R\). Here \(R(t)\) is the maximum length of an
+increasing subsequence in the subword on the \(t\) largest values, with
+\(R(0)=0\).
+
+Prepend a new letter with exactly \(t\) old letters above it, where \(0\le t\le n\).
+Let \(a'=a+\mathbf{1}_{t>f}\). The new starting length is \(1+R(t)\), and older
+starting positions retain their contributions in (1). Thus
+\[
+ f'=t,\qquad I'=I+t-R(t),\qquad J'=J+a'-R(t).
+\]
+For \(s\le t\) the new letter is excluded from the largest \(s\) values. For \(s>t\),
+an increasing subsequence either begins at this letter or skips it. Consequently
+\[
+ R'(s)=
+ \begin{cases}
+  R(s),&0\le s\le t,\\
+  \max\{R(s-1),1+R(t)\},&t<s\le n+1.
+ \end{cases}
+\]
+Start with the singleton \(a=f=I=J=0,\ R=(0,1)\). Add multiplicities of
+identical states, discarding states with \(I>i\) or \(J>j\) by nonnegativity in
+(1). The degree bound on page 1 shows that computing through \(3i+2j+2\)
+and multiplying by \(\Den\) through that degree recovers the full numerator.
+
+\lead{Checks.} Direct enumeration of all \(409{,}113\) nonempty permutations up
+to length 9 agrees with this recurrence for every pair of statistics. For
+\(0\le i,j\le5\), coefficients through length 38 satisfy the degree and pole
+checks. For \(0\le i,j\le3\), summing (3) gives the same numerators using both
+minimal runs and representatives with three extra minima in each run. These
+computations check the formulas for small parameters. The argument on pages 1--4 applies to all parameters.
+
+\vfill
+{\color{rulegray}\hrule height .6pt}
+\vspace{2pt}
+{\small\textbf{[1]}\enspace William T. Dugan, GaYee Park and Jesse Selover,
+\emph{A note on enumerating permutations by their Rajchgot index},
+\href{https://arxiv.org/abs/2612.29788v1}{arXiv:2612.29788v1}, 17 December 2026.
+See Definitions 2.1--2.3 and 3.3, Lemma 5.3, Conjecture 5.11 and Remark 5.12.\par}
+\end{document}

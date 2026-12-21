@@ -1,0 +1,11 @@
+ℹ [1405/1410] Built Conjecture511
+info: ././././Conjecture511.lean:1399:0: 'Raj.conjecture511' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1407/1410] Built Permutations511
+info: ././././Permutations511.lean:180:0: 'Raj.Ordinary.count_eq_V' depends on axioms: [propext, Classical.choice, Quot.sound]
+ℹ [1409/1410] Built PowerSeries511
+info: ././././PowerSeries511.lean:113:0: 'Raj.conjecture511_ordinary' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PowerSeries511.lean:114:0: 'Raj.conjecture511_with_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PowerSeries511.lean:115:0: 'Raj.conjecture511_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PowerSeries511.lean:116:0: 'Raj.conjecture511_powerSeries' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: ././././PowerSeries511.lean:117:0: 'Raj.conjecture511_quotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully.
